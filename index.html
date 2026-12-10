@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VENASURE | A Smarter Way To Find The Way</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        venCharcoal: '#182C3D',
+                        venSteel: '#276678',
+                        venCoral: '#D65A6F',
+                        venWarm: '#F8F6F2',
+                        venWarmDark: '#EFECE6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-venWarm text-venCharcoal font-sans antialiased selection:bg-venCoral selection:text-white overflow-x-hidden">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-venWarm/90 backdrop-blur-md border-b border-venCharcoal/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo (Custom SVG matching uploaded VENASURE brand identity) -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="flex items-center">
+                        <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-venSteel">VEN</span>
+                        <!-- Syringe 'A' Icon -->
+                        <svg class="w-7 h-8 sm:w-8 sm:h-9 mx-0.5 text-venCharcoal transform group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Needle -->
+                            <path d="M18 2V9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Barrel -->
+                            <path d="M11 15L18 9L25 15V31H11V15Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                            <!-- Graduation Marks -->
+                            <path d="M18 21H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M18 26H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Flange -->
+                            <path d="M8 31H28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Plunger -->
+                            <path d="M18 31V40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M12 40H24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-venSteel">SURE</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#clinical-need" class="text-sm font-medium text-venCharcoal/80 hover:text-venSteel transition-colors">Clinical Need</a>
+                    <a href="#technology" class="text-sm font-medium text-venCharcoal/80 hover:text-venSteel transition-colors">4-Pillar Tech</a>
+                    <a href="#simulator" class="text-sm font-medium text-venCharcoal/80 hover:text-venSteel transition-colors">Interactive Demo</a>
+                    <a href="#engineering" class="text-sm font-medium text-venCharcoal/80 hover:text-venSteel transition-colors">Engineering</a>
+                    <a href="#business-model" class="text-sm font-medium text-venCharcoal/80 hover:text-venSteel transition-colors">DaaS Model</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="openModal('pilotModal')" class="px-5 py-2.5 rounded-xl bg-venSteel hover:bg-venCharcoal text-white text-sm font-semibold transition-all shadow-sm hover:shadow">
+                        Request Pilot
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl text-venCharcoal hover:bg-venCharcoal/5 focus:outline-none" aria-label="Open menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-venWarm border-b border-venCharcoal/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="#clinical-need" class="block py-2 text-base font-medium text-venCharcoal hover:text-venSteel">Clinical Need & DIVA</a>
+            <a href="#technology" class="block py-2 text-base font-medium text-venCharcoal hover:text-venSteel">4-Pillar Solution</a>
+            <a href="#simulator" class="block py-2 text-base font-medium text-venCharcoal hover:text-venSteel">Interactive Prototype</a>
+            <a href="#engineering" class="block py-2 text-base font-medium text-venCharcoal hover:text-venSteel">Hardware & Roadmap</a>
+            <a href="#business-model" class="block py-2 text-base font-medium text-venCharcoal hover:text-venSteel">DaaS Business Model</a>
+            <button onclick="openModal('pilotModal')" class="w-full mt-2 py-3 rounded-xl bg-venSteel text-white font-semibold text-center">
+                Partner / Request Pilot
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-venSteel/10 border border-venSteel/20 text-venSteel text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-venCoral animate-pulse"></span>
+                        Medical Innovation Prototype • Difficult Intravenous Access (DIVA)
+                    </div>
+                    
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-venCharcoal leading-[1.12] tracking-tight">
+                        Ensuring Secure, First-Attempt <span class="text-venSteel">Vascular Access</span> in Difficult Patients.
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-venCoral font-semibold tracking-wide">
+                        A Smarter Way To Find The Way
+                    </p>
+
+                    <p class="text-base sm:text-lg text-venCharcoal/80 max-w-2xl leading-relaxed">
+                        VENASURE integrates near-infrared vein imaging, controlled electrothermic vasodilation, smart venous occlusion, and Gate Control haptic analgesia into a single affordable device built for Indian PHCs, NICUs, and emergency wards.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#simulator" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-venCoral hover:bg-venCoral/90 text-white font-semibold shadow-md hover:shadow-lg transition-all">
+                            <i data-lucide="scan-line" class="w-5 h-5"></i>
+                            Try Interactive Device Simulator
+                        </a>
+                        <a href="#clinical-need" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-venCharcoal/15 hover:border-venSteel text-venCharcoal font-semibold transition-all">
+                            Explore Clinical Evidence
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Key Benchmark Strip -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-venCharcoal/10">
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-venSteel">10–37%</div>
+                            <div class="text-xs sm:text-sm text-venCharcoal/70 mt-0.5">DIVA prevalence across adult & pediatric wards</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-venCoral">4-in-1</div>
+                            <div class="text-xs sm:text-sm text-venCharcoal/70 mt-0.5">IR Scan, Heat, Occlusion & Pain Gate</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-venCharcoal">₹299<span class="text-sm font-normal">/mo</span></div>
+                            <div class="text-xs sm:text-sm text-venCharcoal/70 mt-0.5">Target PHC DaaS subscription tier</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Card (Brand Emblem + Live System Telemetry Card) -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-venCharcoal rounded-3xl p-6 sm:p-8 text-venWarm shadow-2xl border border-venSteel/30">
+                        <!-- Top Status Header -->
+                        <div class="flex items-center justify-between pb-6 border-b border-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-2xl bg-venWarm flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-venCharcoal" viewBox="0 0 36 44" fill="none">
+                                        <path d="M18 2V9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M11 15L18 9L25 15V31H11V15Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                                        <path d="M18 21H24M18 26H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                        <path d="M8 31H28M18 31V40M12 40H24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold tracking-wide text-white">VENASURE UNIT 01</div>
+                                    <div class="text-xs text-venWarm/60">Multi-Modal Vascular Guidance</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-medium flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Ready
+                            </span>
+                        </div>
+
+                        <!-- Simulated IR Vein Preview Frame -->
+                        <div class="my-6 relative rounded-2xl bg-[#0F1D29] border border-venSteel/40 p-5 overflow-hidden">
+                            <div class="flex justify-between text-[11px] font-mono text-venWarm/60 mb-3">
+                                <span>OPTICS: Pi NoIR V2 + 5W IR LED</span>
+                                <span>850nm NIR</span>
+                            </div>
+                            <!-- SVG Vein Map Visualization -->
+                            <svg class="w-full h-36" viewBox="0 0 320 120" fill="none">
+                                <!-- Background Grid -->
+                                <path d="M0 30H320M0 60H320M0 90H320M80 0V120M160 0V120M240 0V120" stroke="#276678" stroke-opacity="0.2" stroke-width="1"/>
+                                <!-- Subcutaneous Vein Bifurcation -->
+                                <path d="M10 85 Q 90 75, 145 58 T 310 35" stroke="#276678" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+                                <path d="M10 85 Q 90 75, 145 58 T 310 35" stroke="#53B8D4" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M145 58 Q 200 72, 295 95" stroke="#53B8D4" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+                                <!-- Optimal Cannulation Target Reticle -->
+                                <circle cx="195" cy="49" r="14" stroke="#D65A6F" stroke-width="2" stroke-dasharray="4 3"/>
+                                <circle cx="195" cy="49" r="3" fill="#D65A6F"/>
+                                <text x="214" y="45" fill="#F8F6F2" font-size="9" font-family="monospace">OPTIMAL SITE</text>
+                                <text x="214" y="56" fill="#D65A6F" font-size="8" font-family="monospace">DILATED +22%</text>
+                            </svg>
+                            <div class="mt-3 flex items-center justify-between text-xs text-venWarm/80 bg-white/5 rounded-xl px-3 py-2">
+                                <span>LM35 Skin Temp: <strong class="text-amber-300">38.2°C</strong></span>
+                                <span>Cuff Pressure: <strong class="text-sky-300">45 mmHg</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- 4 Active Modules Grid -->
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                                <div class="text-venCoral font-semibold mb-0.5">1. IR Vein Mapping</div>
+                                <div class="text-venWarm/70">Deoxyhemoglobin absorption contrast</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                                <div class="text-amber-300 font-semibold mb-0.5">2. Electrothermic Heat</div>
+                                <div class="text-venWarm/70">Localized vasodilation w/ LM35</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                                <div class="text-sky-300 font-semibold mb-0.5">3. Smart Tourniquet</div>
+                                <div class="text-venWarm/70">Pressure-monitored occlusion</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                                <div class="text-emerald-300 font-semibold mb-0.5">4. Gate Control Haptics</div>
+                                <div class="text-venWarm/70">A-beta fiber pain modulation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinical Need & Patient Cohorts Section -->
+    <section id="clinical-need" class="py-20 bg-white border-y border-venCharcoal/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-venCoral">Clinical Problem Statement</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-venCharcoal mt-2">
+                    Why Difficult Intravenous Access (DIVA) Demands a Multi-Modal Solution
+                </h2>
+                <p class="text-venCharcoal/75 mt-3 text-base sm:text-lg">
+                    Across international clinical studies, difficult cannulation affects <strong>10–24% of adults</strong> and <strong>up to 37% of children</strong>, with paediatric first-attempt failure reaching <strong>24–54%</strong>. In resource-constrained Indian settings, four high-risk patient cohorts bear the brunt of repeated needle trauma.
+                </p>
+            </div>
+
+            <!-- Interactive Cohort Tabs -->
+            <div class="flex flex-wrap gap-2 sm:gap-3 mb-8" role="tablist">
+                <button onclick="selectCohort('obesity')" id="tab-obesity" class="cohort-tab active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-venCharcoal text-white shadow-sm">
+                    Obesity & High Adiposity
+                </button>
+                <button onclick="selectCohort('dehydration')" id="tab-dehydration" class="cohort-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-venWarm text-venCharcoal hover:bg-venSteel/10">
+                    Severe Dehydration
+                </button>
+                <button onclick="selectCohort('anasarca')" id="tab-anasarca" class="cohort-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-venWarm text-venCharcoal hover:bg-venSteel/10">
+                    Anasarca & Edema
+                </button>
+                <button onclick="selectCohort('neonates')" id="tab-neonates" class="cohort-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-venWarm text-venCharcoal hover:bg-venSteel/10">
+                    Neonates & Infants
+                </button>
+            </div>
+
+            <!-- Cohort Dynamic Content Panel -->
+            <div id="cohort-content" class="bg-venWarm rounded-3xl p-6 sm:p-10 border border-venCharcoal/10 transition-all">
+                <!-- Populated via JS; default Obesity content rendered immediately -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-venCoral/15 text-venCoral text-xs font-bold">
+                            HIGH-RISK COHORT 01 • SUBCUTANEOUS DEPTH CHALLENGE
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-venCharcoal">Obesity & Elevated Subcutaneous Adipose Tissue</h3>
+                        <p class="text-venCharcoal/80 leading-relaxed">
+                            Increased subcutaneous fat places peripheral veins deeper beneath the dermis, eliminating visual cues and blunting tactile palpation. Clinicians resort to blind probing, increasing hematoma risk and procedural delays.
+                        </p>
+                        <div class="p-4 rounded-2xl bg-white border border-venCharcoal/10">
+                            <div class="text-xs font-bold uppercase text-venSteel mb-1">How VENASURE Intervenes</div>
+                            <p class="text-sm text-venCharcoal/85">
+                                850nm near-infrared illumination penetrates adipose tissue to map deeper deoxyhemoglobin pathways, while gentle electrothermic warming promotes superficial vasodilation.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-venCharcoal/10 shadow-sm">
+                            <div class="text-3xl font-display font-extrabold text-venSteel">24% & 23%</div>
+                            <div class="text-sm font-medium text-venCharcoal mt-1">Women & men in India living with overweight or obesity (NFHS-5)</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-venCharcoal/10 shadow-sm">
+                            <div class="text-3xl font-display font-extrabold text-venCoral">44.9 Crore</div>
+                            <div class="text-sm font-medium text-venCharcoal mt-1">Projected overweight/obese adults in India by 2050 (from 0.79% in 1990 to 7.27% in 2022)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benchmark Comparison Table (Literature Context) -->
+            <div class="mt-12 bg-venCharcoal rounded-3xl p-6 sm:p-8 text-venWarm">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-venCoral">Published Literature Benchmarks</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">Impact of Guided Vein Visualization vs. Conventional Blind Access</h3>
+                    </div>
+                    <span class="text-xs text-venWarm/60 max-w-md">
+                        *Note: Figures below reflect published international paediatric & ultrasound-guided study benchmarks (PMC/NIH, IJCP), not clinical trial outputs of the VENASURE prototype.
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <div class="text-xs text-venWarm/70 uppercase font-semibold">First-Attempt Success Rate</div>
+                        <div class="mt-3 flex items-baseline justify-between">
+                            <div>
+                                <span class="text-xs text-venWarm/50 block">Conventional</span>
+                                <span class="text-2xl font-bold text-venWarm/70">18%</span>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-5 h-5 text-venCoral"></i>
+                            <div class="text-right">
+                                <span class="text-xs text-emerald-300 block">Guided Access</span>
+                                <span class="text-3xl font-display font-extrabold text-emerald-400">90%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <div class="text-xs text-venWarm/70 uppercase font-semibold">Average Needle Attempts</div>
+                        <div class="mt-3 flex items-baseline justify-between">
+                            <div>
+                                <span class="text-xs text-venWarm/50 block">Conventional</span>
+                                <span class="text-2xl font-bold text-venWarm/70">2.38</span>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-5 h-5 text-venCoral"></i>
+                            <div class="text-right">
+                                <span class="text-xs text-emerald-300 block">Guided Access</span>
+                                <span class="text-3xl font-display font-extrabold text-emerald-400">1.09</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <div class="text-xs text-venWarm/70 uppercase font-semibold">Mean Procedure Time</div>
+                        <div class="mt-3 flex items-baseline justify-between">
+                            <div>
+                                <span class="text-xs text-venWarm/50 block">Conventional</span>
+                                <span class="text-2xl font-bold text-venWarm/70">14.4 min</span>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-5 h-5 text-venCoral"></i>
+                            <div class="text-right">
+                                <span class="text-xs text-emerald-300 block">Guided Access</span>
+                                <span class="text-3xl font-display font-extrabold text-emerald-400">6.3 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4-Pillar Integrated Solution -->
+    <section id="technology" class="py-20 bg-venWarm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-venSteel">Integrated Clinical Architecture</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-venCharcoal mt-2">
+                    Four Synergistic Mechanisms in One Ergonomic System
+                </h2>
+                <p class="text-venCharcoal/75 mt-3">
+                    Existing vein finders only project light—they do not dilate constricted vessels, standardize venous filling pressure, or mitigate needle insertion pain. VENASURE solves the entire cannulation workflow.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div class="bg-white rounded-3xl p-6 border border-venCharcoal/10 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-venSteel/10 text-venSteel flex items-center justify-center mb-5">
+                            <i data-lucide="eye" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-venSteel uppercase">Pillar 01 • Visualization</span>
+                        <h3 class="font-display text-xl font-bold text-venCharcoal mt-1 mb-2">Near-Infrared Vein Scanning</h3>
+                        <p class="text-sm text-venCharcoal/75 leading-relaxed">
+                            High-output 5W Infrared LEDs paired with a Raspberry Pi V2 NoIR camera capture subcutaneous deoxyhemoglobin absorption, revealing deep and non-palpable veins in real time.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-venCharcoal/10 text-xs font-medium text-venCharcoal/60">
+                        Hardware: 5W IR LED + Pi V2 NoIR Optics
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white rounded-3xl p-6 border border-venCharcoal/10 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-venCoral/10 text-venCoral flex items-center justify-center mb-5">
+                            <i data-lucide="flame" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-venCoral uppercase">Pillar 02 • Vasodilation</span>
+                        <h3 class="font-display text-xl font-bold text-venCharcoal mt-1 mb-2">Electrothermic Heat Generation</h3>
+                        <p class="text-sm text-venCharcoal/75 leading-relaxed">
+                            Controlled localized warming counteracts peripheral vasoconstriction in dehydrated or cold patients, increasing vessel lumen diameter with continuous LM35 thermal monitoring.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-venCharcoal/10 text-xs font-medium text-venCharcoal/60">
+                        Hardware: Electrothermic Element + LM35 Sensor
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white rounded-3xl p-6 border border-venCharcoal/10 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-venSteel/10 text-venSteel flex items-center justify-center mb-5">
+                            <i data-lucide="gauge" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-venSteel uppercase">Pillar 03 • Venous Filling</span>
+                        <h3 class="font-display text-xl font-bold text-venCharcoal mt-1 mb-2">Sensor-Guided Tourniquet</h3>
+                        <p class="text-sm text-venCharcoal/75 leading-relaxed">
+                            An integrated elbow band coupled with a pressure sensor and ADC module monitors occlusion force, promoting optimal venous engorgement without arterial compromise.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-venCharcoal/10 text-xs font-medium text-venCharcoal/60">
+                        Hardware: Elbow Band + Pressure Sensor + ADC
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="bg-white rounded-3xl p-6 border border-venCharcoal/10 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-venCoral/10 text-venCoral flex items-center justify-center mb-5">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-venCoral uppercase">Pillar 04 • Analgesia</span>
+                        <h3 class="font-display text-xl font-bold text-venCharcoal mt-1 mb-2">Gate Control Vibro-Analgesia</h3>
+                        <p class="text-sm text-venCharcoal/75 leading-relaxed">
+                            Targeted mechanical micro-vibration stimulates fast-conducting A-beta mechanoreceptors to inhibit C-fiber nociceptive pain signals during needle insertion—crucial for pediatric care.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-venCharcoal/10 text-xs font-medium text-venCharcoal/60">
+                        Hardware: Coin Vibration Motor (Upgrading to LRA)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Prototype Simulator -->
+    <section id="simulator" class="py-20 bg-venCharcoal text-venWarm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-venCoral">Interactive Prototype Simulation</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+                    Test the VENASURE Sensor & Visualization Console
+                </h2>
+                <p class="text-venWarm/75 mt-2">
+                    Simulate difficult patient conditions and activate VENASURE's four hardware subsystems to observe how IR contrast, thermal vasodilation, cuff pressure, and haptic gate control work together.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Controls Panel -->
+                <div class="lg:col-span-5 bg-white/5 border border-white/10 rounded-3xl p-6 space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-venWarm/70 mb-2">1. Select Patient Profile</label>
+                        <select id="simPatientSelect" onchange="updateSimulator()" class="w-full bg-venCharcoal border border-white/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-venCoral">
+                            <option value="obese">Obese Adult (Deep Subcutaneous Veins)</option>
+                            <option value="dehydrated">Dehydrated Child (Vasoconstricted / Collapsed)</option>
+                            <option value="anasarca">Anasarca Patient (Generalized Tissue Edema)</option>
+                            <option value="neonate">Neonate / Infant (Fragile Micro-Vasculature)</option>
+                        </select>
+                    </div>
+
+                    <!-- Toggle Controls -->
+                    <div class="space-y-3">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-venWarm/70">2. Engage Hardware Subsystems</span>
+                        
+                        <!-- IR LED Toggle -->
+                        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="scan" class="w-5 h-5 text-sky-400"></i>
+                                <div>
+                                    <div class="text-sm font-semibold text-white">5W IR LED + NoIR Camera</div>
+                                    <div class="text-xs text-venWarm/60">Subcutaneous vein contrast</div>
+                                </div>
+                            </div>
+                            <input type="checkbox" id="toggleIR" checked onchange="updateSimulator()" class="w-5 h-5 accent-venCoral rounded cursor-pointer">
+                        </label>
+
+                        <!-- Electrothermic Heat Toggle -->
+                        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="thermometer" class="w-5 h-5 text-amber-400"></i>
+                                <div>
+                                    <div class="text-sm font-semibold text-white">Electrothermic Vasodilation</div>
+                                    <div class="text-xs text-venWarm/60">LM35 closed-loop warming (38.5°C max)</div>
+                                </div>
+                            </div>
+                            <input type="checkbox" id="toggleHeat" onchange="updateSimulator()" class="w-5 h-5 accent-venCoral rounded cursor-pointer">
+                        </label>
+
+                        <!-- Tourniquet Occlusion Slider -->
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="disc" class="w-5 h-5 text-venSteel"></i>
+                                    <span class="text-sm font-semibold text-white">Elbow Band Occlusion</span>
+                                </div>
+                                <span id="pressureReadout" class="text-xs font-mono font-bold text-sky-300">40 mmHg (Optimal)</span>
+                            </div>
+                            <input type="range" id="sliderPressure" min="0" max="90" value="40" oninput="updateSimulator()" class="w-full accent-venCoral cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-venWarm/50">
+                                <span>0 mmHg (Open)</span>
+                                <span>40-55 mmHg (Venous Fill)</span>
+                                <span>90 mmHg (Over-tight)</span>
+                            </div>
+                        </div>
+
+                        <!-- Gate Control Motor Toggle -->
+                        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="vibrate" class="w-5 h-5 text-venCoral"></i>
+                                <div>
+                                    <div class="text-sm font-semibold text-white">Gate Control Vibration Motor</div>
+                                    <div class="text-xs text-venWarm/60">Pre-puncture nociceptive gating</div>
+                                </div>
+                            </div>
+                            <input type="checkbox" id="toggleMotor" onchange="updateSimulator()" class="w-5 h-5 accent-venCoral rounded cursor-pointer">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Live Visual Output Display -->
+                <div class="lg:col-span-7 bg-[#0D1924] border border-venSteel/40 rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+                    <!-- Top Telemetry Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10 text-xs font-mono">
+                        <div class="flex items-center gap-2">
+                            <span id="simStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            <span id="simCohortLabel" class="text-white font-bold">COHORT: OBESE ADULT</span>
+                        </div>
+                        <div class="flex gap-4 text-venWarm/70">
+                            <span>LM35: <strong id="simTempVal" class="text-white">33.4°C</strong></span>
+                            <span>ADC: <strong id="simAdcVal" class="text-sky-300">512</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Vein Canvas -->
+                    <div class="my-6 relative flex-1 flex items-center justify-center min-h-[240px] rounded-2xl bg-[#09121A] border border-white/5 p-4">
+                        <svg id="simSvg" class="w-full h-56" viewBox="0 0 400 180" fill="none">
+                            <!-- Tissue Blur Layer for Edema/Adipose -->
+                            <defs>
+                                <filter id="tissueScatter" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur id="veinBlurFilter" stdDeviation="3" />
+                                </filter>
+                            </defs>
+                            <!-- Reference Grid -->
+                            <g stroke="#276678" stroke-opacity="0.18" stroke-width="1">
+                                <line x1="0" y1="45" x2="400" y2="45"/>
+                                <line x1="0" y1="90" x2="400" y2="90"/>
+                                <line x1="0" y1="135" x2="400" y2="135"/>
+                                <line x1="100" y1="0" x2="100" y2="180"/>
+                                <line x1="200" y1="0" x2="200" y2="180"/>
+                                <line x1="300" y1="0" x2="300" y2="180"/>
+                            </g>
+
+                            <!-- Main Vein Path -->
+                            <g id="veinGroup" filter="url(#tissueScatter)">
+                                <path id="mainVeinOuter" d="M 20 130 C 110 120, 160 85, 230 75 C 290 65, 340 50, 385 42" stroke="#276678" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+                                <path id="mainVeinCore" d="M 20 130 C 110 120, 160 85, 230 75 C 290 65, 340 50, 385 42" stroke="#4CC9F0" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+                                <path id="branchVein" d="M 185 83 C 235 98, 295 125, 375 142" stroke="#4CC9F0" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+                            </g>
+
+                            <!-- Haptic Ripple Rings (Visible when Gate Control Motor is ON) -->
+                            <g id="hapticWaves" opacity="0">
+                                <circle cx="230" cy="75" r="24" stroke="#D65A6F" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                <circle cx="230" cy="75" r="36" stroke="#D65A6F" stroke-width="1" stroke-dasharray="2 4"/>
+                            </g>
+
+                            <!-- Target Reticle -->
+                            <g id="targetReticle">
+                                <circle cx="230" cy="75" r="14" stroke="#D65A6F" stroke-width="2"/>
+                                <line x1="210" y1="75" x2="220" y2="75" stroke="#D65A6F" stroke-width="2"/>
+                                <line x1="240" y1="75" x2="250" y2="75" stroke="#D65A6F" stroke-width="2"/>
+                                <line x1="230" y1="55" x2="230" y2="65" stroke="#D65A6F" stroke-width="2"/>
+                                <line x1="230" y1="85" x2="230" y2="95" stroke="#D65A6F" stroke-width="2"/>
+                            </g>
+                        </svg>
+
+                        <!-- Safety Warning Banner if Pressure too high -->
+                        <div id="pressureAlert" class="hidden absolute bottom-3 left-3 right-3 bg-venCoral/90 text-white text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-2">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+                            <span>High Cuff Pressure (&gt;70 mmHg): Risk of arterial inflow restriction. Reduce band tension.</span>
+                        </div>
+                    </div>
+
+                    <!-- Diagnostic Readout Footer -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                            <span class="text-venWarm/60 block">Vein Visibility Score</span>
+                            <span id="metricVisibility" class="text-base font-display font-bold text-sky-300">74% (Moderate)</span>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                            <span class="text-venWarm/60 block">Vasodilation & Fill</span>
+                            <span id="metricDilation" class="text-base font-display font-bold text-amber-300">Baseline +10%</span>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                            <span class="text-venWarm/60 block">Pain Gate Modulation</span>
+                            <span id="metricPain" class="text-base font-display font-bold text-venWarm/70">Standby</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hardware BOM & Engineering Roadmap -->
+    <section id="engineering" class="py-20 bg-white border-b border-venCharcoal/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-venSteel">Hardware & Engineering Feasibility</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-venCharcoal mt-2">
+                    From Working Prototype to Medical-Grade Mass Production
+                </h2>
+                <p class="text-venCharcoal/75 mt-3">
+                    Built on accessible components for rapid validation, with a clear engineering roadmap to optimize thermal safety, tactile precision, and bulk manufacturing economics.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Component Upgrade Matrix -->
+                <div class="lg:col-span-7 bg-venWarm rounded-3xl p-6 sm:p-8 border border-venCharcoal/10">
+                    <h3 class="font-display text-xl font-bold text-venCharcoal mb-4 flex items-center gap-2">
+                        <i data-lucide="cpu" class="w-5 h-5 text-venSteel"></i>
+                        Prototype BOM vs. Production Upgrade Path
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-venCharcoal/15 text-xs uppercase text-venCharcoal/60">
+                                    <th class="py-3 pr-4">Subsystem</th>
+                                    <th class="py-3 px-4">Current Prototype</th>
+                                    <th class="py-3 pl-4 text-venSteel">Production Upgrade</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-venCharcoal/10">
+                                <tr>
+                                    <td class="py-3.5 pr-4 font-semibold">Compute & Control</td>
+                                    <td class="py-3.5 px-4 text-venCharcoal/75">Raspberry Pi + Jumping Wires</td>
+                                    <td class="py-3.5 pl-4 font-medium text-venSteel">ESP32 / Pi Zero 2 W + Custom PCB</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 pr-4 font-semibold">IR Vein Optics</td>
+                                    <td class="py-3.5 px-4 text-venCharcoal/75">5W IR LED + Pi V2 NoIR Camera</td>
+                                    <td class="py-3.5 pl-4 font-medium text-venSteel">Calibrated NIR Array + Diffuser</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 pr-4 font-semibold">Heating Module</td>
+                                    <td class="py-3.5 px-4 text-venCharcoal/75">10Ω, 1W Resistor + LM35</td>
+                                    <td class="py-3.5 pl-4 font-medium text-venSteel">5V 10W Silicone Pad + NTC + Thermal Cutoff</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 pr-4 font-semibold">Gate Control Haptics</td>
+                                    <td class="py-3.5 px-4 text-venCharcoal/75">Standard Coin Vibration Motor</td>
+                                    <td class="py-3.5 pl-4 font-medium text-venSteel">Rectangular LRA (Linear Resonant Actuator)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 pr-4 font-semibold">Venous Occlusion</td>
+                                    <td class="py-3.5 px-4 text-venCharcoal/75">Elbow Band + Pressure Sensor + ADC</td>
+                                    <td class="py-3.5 pl-4 font-medium text-venSteel">Adjustable Medical-Grade Tourniquet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Highlighted Heating Subsystem Box -->
+                    <div class="mt-6 p-4 rounded-2xl bg-white border border-venCoral/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs font-bold uppercase text-venCoral">Closed-Loop Thermal Safety Subsystem</div>
+                            <div class="text-sm font-semibold text-venCharcoal mt-0.5">50×50mm Flexible Silicone Pad + MOSFET Driver + Hardware Cutoff</div>
+                            <div class="text-xs text-venCharcoal/70 mt-1">Redundant LM35 + NTC sensing prevents thermal injury on fragile neonatal skin.</div>
+                        </div>
+                        <div class="text-left sm:text-right shrink-0">
+                            <span class="text-xs text-venCharcoal/60 block">Est. Subsystem Cost</span>
+                            <span class="font-display text-lg font-extrabold text-venCharcoal">₹1,459–1,759</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Unit Economics & Scale-Up Chart -->
+                <div class="lg:col-span-5 bg-venCharcoal text-venWarm rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2 flex items-center gap-2">
+                            <i data-lucide="trending-down" class="w-5 h-5 text-venCoral"></i>
+                            Indicative Manufacturing Cost Curve
+                        </h3>
+                        <p class="text-xs text-venWarm/70 mb-6">
+                            Transitioning from discrete prototype wiring to ESP32-based custom PCBs reduces per-unit BOM cost by over 50% at 1,000-unit volume.
+                        </p>
+
+                        <!-- Visual Cost Bars -->
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span>Current Prototype (Single Unit)</span>
+                                    <span class="font-bold text-white">₹10,000 – ₹15,500</span>
+                                </div>
+                                <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-venCoral rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span>Improved Prototype (Silicone Pad + LRA)</span>
+                                    <span class="font-bold text-white">₹9,000 – ₹16,500</span>
+                                </div>
+                                <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-amber-400 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span>Bulk Batch (100 Units)</span>
+                                    <span class="font-bold text-sky-300">₹6,300 – ₹8,700 / unit</span>
+                                </div>
+                                <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-sky-400 rounded-full" style="width: 55%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span>Bulk Batch (500 Units)</span>
+                                    <span class="font-bold text-emerald-300">₹5,500 – ₹7,700 / unit</span>
+                                </div>
+                                <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-400 rounded-full" style="width: 47%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span>Scale Manufacturing (1,000 Units)</span>
+                                    <span class="font-bold text-emerald-300">₹5,100 – ₹7,200 / unit</span>
+                                </div>
+                                <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-500 rounded-full" style="width: 42%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-white/10 text-[11px] text-venWarm/60">
+                        *Indicative engineering estimates (not formal vendor quotes). Clinical deployment requires bench safety validation and CDSCO regulatory compliance.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model: Vascular Access as a Service (DaaS) -->
+    <section id="business-model" class="py-20 bg-venWarm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-venCoral">Sustainable Healthcare Deployment</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-venCharcoal mt-2">
+                    Vascular Access as a Service (DaaS)
+                </h2>
+                <p class="text-venCharcoal/75 mt-3">
+                    High upfront capital costs keep vein visualization out of rural Primary Health Centres (PHCs). VENASURE eliminates CapEx barriers through an all-inclusive monthly subscription covering hardware, maintenance, calibration, and nurse training.
+                </p>
+            </div>
+
+            <!-- Pricing Tiers -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Basic Tier -->
+                <div class="bg-white rounded-3xl p-7 border border-venCharcoal/10 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-venSteel/10 text-venSteel text-xs font-bold">BASIC • RURAL ACCESS</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-venCharcoal mt-4">PHCs & Rural Clinics</h3>
+                        <div class="mt-3 flex items-baseline gap-1">
+                            <span class="font-display text-4xl font-extrabold text-venCharcoal">₹299</span>
+                            <span class="text-sm text-venCharcoal/60">/ month</span>
+                        </div>
+                        <p class="text-xs text-venCharcoal/65 mt-2">Designed for CSR-subsidized deployment & cluster sharing across 3–5 sub-centres.</p>
+                        <ul class="mt-6 space-y-3 text-sm text-venCharcoal/80">
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-venSteel shrink-0 mt-0.5"></i> VENASURE hardware unit included</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-venSteel shrink-0 mt-0.5"></i> Preventive maintenance & replacement</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-venSteel shrink-0 mt-0.5"></i> Vernacular nursing staff onboarding</li>
+                        </ul>
+                    </div>
+                    <button onclick="openModal('pilotModal')" class="mt-8 w-full py-3 rounded-xl border border-venSteel text-venSteel hover:bg-venSteel hover:text-white font-semibold text-sm transition">
+                        Explore PHC Cluster Plan
+                    </button>
+                </div>
+
+                <!-- Standard Tier -->
+                <div class="bg-venCharcoal text-venWarm rounded-3xl p-7 border-2 border-venCoral shadow-xl flex flex-col justify-between relative">
+                    <div class="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-venCoral text-white text-xs font-bold shadow">
+                        CORE COMMERCIAL TIER
+                    </div>
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold">STANDARD • OUTPATIENT</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-4">Clinics & Diagnostic Centres</h3>
+                        <div class="mt-3 flex items-baseline gap-1">
+                            <span class="font-display text-4xl font-extrabold text-white">₹599</span>
+                            <span class="text-sm text-venWarm/60">/ month</span>
+                        </div>
+                        <p class="text-xs text-venWarm/70 mt-2">~20-month hardware payback period with full technical support and firmware updates.</p>
+                        <ul class="mt-6 space-y-3 text-sm text-venWarm/85">
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-venCoral shrink-0 mt-0.5"></i> Priority 48-hour unit swap warranty</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-venCoral shrink-0 mt-0.5"></i> Consumable hygiene sleeves & straps</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-venCoral shrink-0 mt-0.5"></i> Lease-to-own option (24–36 months)</li>
+                        </ul>
+                    </div>
+                    <button onclick="openModal('pilotModal')" class="mt-8 w-full py-3 rounded-xl bg-venCoral hover:bg-venCoral/90 text-white font-semibold text-sm transition shadow">
+                        Request Clinic Subscription
+                    </button>
+                </div>
+
+                <!-- Premium Tier -->
+                <div class="bg-white rounded-3xl p-7 border border-venCharcoal/10 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-venCoral/10 text-venCoral text-xs font-bold">PREMIUM • HIGH ACUITY</span>
+                        <h3 class="font-display text-xl font-bold text-venCharcoal mt-4">Hospitals, NICUs & ICUs</h3>
+                        <div class="mt-3 flex items-baseline gap-1">
+                            <span class="font-display text-4xl font-extrabold text-venCharcoal">₹999</span>
+                            <span class="text-sm text-venCharcoal/60">/ month</span>
+                        </div>
+                        <p class="text-xs text-venCharcoal/65 mt-2">~12-month hardware recovery period tailored for high-volume emergency & pediatric wards.</p>
+                        <ul class="mt-6 space-y-3 text-sm text-venCharcoal/80">
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-venSteel shrink-0 mt-0.5"></i> Multi-unit ward deployment & calibration</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-venSteel shrink-0 mt-0.5"></i> Neonatal & adult cuff sizes included</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-venSteel shrink-0 mt-0.5"></i> Dedicated biomedical engineering SLA</li>
+                        </ul>
+                    </div>
+                    <button onclick="openModal('pilotModal')" class="mt-8 w-full py-3 rounded-xl border border-venCharcoal text-venCharcoal hover:bg-venCharcoal hover:text-white font-semibold text-sm transition">
+                        Schedule Hospital Demo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive DaaS Revenue & Impact Calculator + Public Health Pathways -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Interactive Calculator -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-venCharcoal/10 shadow-sm">
+                    <h3 class="font-display text-xl font-bold text-venCharcoal mb-1">Illustrative DaaS Deployment Simulator</h3>
+                    <p class="text-xs text-venCharcoal/65 mb-6">Adjust facility counts to model recurring revenue (baseline scenario: 100 PHCs, 50 Clinics, 20 Hospitals = ₹9.58 Lakh ARR).</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>PHCs (₹299/mo — CSR/Cluster Supported)</span>
+                                <span id="calcPhcCount" class="font-bold text-venSteel">100 units</span>
+                            </div>
+                            <input type="range" id="calcPhc" min="0" max="500" step="10" value="100" oninput="updateRevenueCalc()" class="w-full accent-venSteel">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>Clinics & Diagnostic Centres (₹599/mo)</span>
+                                <span id="calcClinicCount" class="font-bold text-venSteel">50 units</span>
+                            </div>
+                            <input type="range" id="calcClinic" min="0" max="300" step="5" value="50" oninput="updateRevenueCalc()" class="w-full accent-venSteel">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>Hospitals & ICUs (₹999/mo)</span>
+                                <span id="calcHospCount" class="font-bold text-venCoral">20 units</span>
+                            </div>
+                            <input type="range" id="calcHosp" min="0" max="150" step="5" value="20" oninput="updateRevenueCalc()" class="w-full accent-venCoral">
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-venCharcoal/10 grid grid-cols-3 gap-4">
+                        <div>
+                            <span class="text-xs text-venCharcoal/60 block">Active Devices</span>
+                            <span id="calcTotalDevices" class="font-display text-2xl font-extrabold text-venCharcoal">170</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-venCharcoal/60 block">Monthly Recurring</span>
+                            <span id="calcMrr" class="font-display text-2xl font-extrabold text-venSteel">₹79,830</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-venCharcoal/60 block">Annual Recurring (ARR)</span>
+                            <span id="calcArr" class="font-display text-2xl font-extrabold text-venCoral">₹9.58 Lakh</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-venCharcoal/55 mt-3">
+                        *Gross subscription revenue projection prior to manufacturing, maintenance, logistics, and tax expenses.
+                    </p>
+                </div>
+
+                <!-- Institutional & Public Health Pathways -->
+                <div class="lg:col-span-5 bg-venSteel text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-venWarm/80">Scale & Impact Channels</span>
+                        <h3 class="font-display text-xl font-bold mt-1 mb-4">Public Health & CSR Partnership Pathways</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
+                                <div class="font-bold">National Health Mission (NHM)</div>
+                                <div class="text-xs text-white/80 mt-0.5">State and district-level pilot opportunities across SNCUs and rural health blocks.</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
+                                <div class="font-bold">Corporate Social Responsibility (CSR)</div>
+                                <div class="text-xs text-white/80 mt-0.5">Sponsoring cluster subscriptions so underserved PHCs access devices at zero budget burden.</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
+                                <div class="font-bold">Ayushman Bharat & State Health Depts</div>
+                                <div class="text-xs text-white/80 mt-0.5">Exploring institutional procurement for Health & Wellness Centres and district hospitals.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-5 text-[11px] text-white/70">
+                        *Identified strategic partnership avenues for post-validation rollout.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-venCharcoal text-venWarm py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-extrabold text-2xl text-white">VEN<span class="text-venCoral">A</span>SURE</span>
+                    </div>
+                    <p class="text-venCoral font-medium text-sm mt-1">A Smarter Way To Find The Way</p>
+                    <p class="text-xs text-venWarm/65 max-w-md mt-2">
+                        Making difficult vascular access assistance accessible, affordable, and sustainable across India.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="openModal('pilotModal')" class="px-5 py-2.5 rounded-xl bg-venCoral hover:bg-venCoral/90 text-white text-sm font-semibold transition">
+                        Collaborate / Pilot Inquiry
+                    </button>
+                    <a href="#simulator" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold transition">
+                        Launch Simulator
+                    </a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-venWarm/50">
+                <div>© 2026 VENASURE Medical Innovation Team. Hackathon Prototype Showcase.</div>
+                <div>Regulatory Note: Investigational prototype; requires safety testing & CDSCO clearance prior to clinical use.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pilot / Partnership Modal (Replaces alert() cleanly) -->
+    <div id="pilotModal" class="hidden fixed inset-0 z-50 bg-venCharcoal/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-venWarm rounded-3xl max-w-md w-full p-6 sm:p-8 border border-venCharcoal/15 shadow-2xl relative">
+            <button onclick="closeModal('pilotModal')" class="absolute top-5 right-5 p-2 rounded-xl text-venCharcoal/60 hover:bg-venCharcoal/10">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span class="text-xs font-bold uppercase text-venCoral">VENASURE Deployment Inquiry</span>
+            <h3 class="font-display text-2xl font-bold text-venCharcoal mt-1">Partner With Us</h3>
+            <p class="text-sm text-venCharcoal/75 mt-1 mb-5">
+                Connect with the VENASURE team for clinical validation pilots, CSR PHC sponsorship, or institutional DaaS subscriptions.
+            </p>
+            <form id="pilotForm" onsubmit="handlePilotSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-venCharcoal mb-1">Organization / Hospital / CSR Name</label>
+                    <input type="text" required placeholder="e.g., District Rural Health Centre" class="w-full px-4 py-2.5 rounded-xl bg-white border border-venCharcoal/15 text-sm focus:outline-none focus:border-venSteel">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-venCharcoal mb-1">Partnership Track</label>
+                    <select class="w-full px-4 py-2.5 rounded-xl bg-white border border-venCharcoal/15 text-sm focus:outline-none focus:border-venSteel">
+                        <option>PHC Cluster Subscription (₹299/mo)</option>
+                        <option>Clinic / Diagnostic DaaS (₹599/mo)</option>
+                        <option>Hospital / NICU Deployment (₹999/mo)</option>
+                        <option>CSR / NHM Pilot Sponsorship</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-venCharcoal mb-1">Contact Email or Phone</label>
+                    <input type="text" required placeholder="name@organization.org" class="w-full px-4 py-2.5 rounded-xl bg-white border border-venCharcoal/15 text-sm focus:outline-none focus:border-venSteel">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-venSteel hover:bg-venCharcoal text-white font-semibold text-sm transition shadow">
+                    Submit Inquiry
+                </button>
+            </form>
+            <div id="pilotSuccessMsg" class="hidden mt-4 p-4 rounded-2xl bg-emerald-600/10 border border-emerald-600/30 text-emerald-900 text-sm font-medium">
+                Thank you! Your VENASURE partnership request has been recorded. Our engineering & clinical team will reach out shortly.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Clinical Cohort Data Store
+        const cohortData = {
+            obesity: {
+                badge: 'HIGH-RISK COHORT 01 • SUBCUTANEOUS DEPTH CHALLENGE',
+                title: 'Obesity & Elevated Subcutaneous Adipose Tissue',
+                desc: 'Increased subcutaneous fat places peripheral veins deeper beneath the dermis, eliminating visual cues and blunting tactile palpation. Clinicians resort to blind probing, increasing hematoma risk and procedural delays.',
+                intervention: '850nm near-infrared illumination penetrates adipose tissue to map deeper deoxyhemoglobin pathways, while gentle electrothermic warming promotes superficial vasodilation.',
+                stat1Val: '24% & 23%',
+                stat1Label: 'Women & men in India living with overweight or obesity (NFHS-5)',
+                stat2Val: '44.9 Crore',
+                stat2Label: 'Projected overweight/obese adults in India by 2050 (adult obesity rose from 0.79% in 1990 to 7.27% in 2022)'
+            },
+            dehydration: {
+                badge: 'HIGH-RISK COHORT 02 • HYPOVOLEMIC VASOCONSTRICTION',
+                title: 'Severe Dehydration & Emergency Rehydration',
+                desc: 'Acute fluid loss reduces circulating blood volume and triggers compensatory peripheral vasoconstriction. Collapsed, thread-like veins delay life-saving IV fluid resuscitation in emergency wards.',
+                intervention: 'Controlled electrothermic heat reverses local peripheral vasoconstriction while pressure-monitored venous occlusion maximizes intraluminal filling before cannulation.',
+                stat1Val: '67,637',
+                stat1Label: 'Suspected heatstroke cases reported in India (March–July 2024, MoHFW)',
+                stat2Val: '7.5% & 39.4%',
+                stat2Label: 'Under-five diarrhoea prevalence (NFHS-5) and children lacking ORS coverage (indicators of dehydration burden)'
+            },
+            anasarca: {
+                badge: 'HIGH-RISK COHORT 03 • INTERSTITIAL FLUID OBSCURATION',
+                title: 'Anasarca & Generalized Tissue Edema',
+                desc: 'Widespread fluid accumulation driven by Chronic Kidney Disease (CKD), heart failure, liver cirrhosis, or nephrotic syndrome masks superficial venous landmarks and prevents reliable tactile palpation.',
+                intervention: 'Near-infrared optical imaging bypasses surface skin edema contrast loss, pinpointing underlying venous bifurcations obscured by interstitial fluid.',
+                stat1Val: '138 Million',
+                stat1Label: 'Estimated adults living with CKD in India (2023 GBD proxy indicator)',
+                stat2Val: '16.38%',
+                stat2Label: 'Pooled Indian CKD prevalence (2018–23 meta-analysis, up from 11.12% in 2011–17)'
+            },
+            neonates: {
+                badge: 'HIGH-RISK COHORT 04 • FRAGILE MICRO-VASCULATURE',
+                title: 'Neonates & Infants in SNCUs / NICUs',
+                desc: 'Tiny, fragile veins collapse or roll easily during blind insertion. Neonates endure a median of 2 attempts (up to 9–10), with international studies reporting 47–70% peripheral IV failure before therapy completion.',
+                intervention: 'High-precision IR mapping guides first-attempt accuracy while Gate Control haptic vibration attenuates procedural pain without pharmacological side effects.',
+                stat1Val: '10 Lakh+',
+                stat1Label: 'Newborns admitted annually across 894 Special Newborn Care Units (SNCUs) in India',
+                stat2Val: '38–61%',
+                stat2Label: 'First-attempt blind cannulation failure rate reported in cited international neonatal literature'
+            }
+        };
+
+        function selectCohort(key) {
+            // Update tab button styles
+            document.querySelectorAll('.cohort-tab').forEach(btn => {
+                btn.classList.remove('bg-venCharcoal', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-venWarm', 'text-venCharcoal');
+            });
+            const activeTab = document.getElementById('tab-' + key);
+            activeTab.classList.remove('bg-venWarm', 'text-venCharcoal');
+            activeTab.classList.add('bg-venCharcoal', 'text-white', 'shadow-sm');
+
+            // Render content
+            const d = cohortData[key];
+            document.getElementById('cohort-content').innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-venCoral/15 text-venCoral text-xs font-bold">
+                            ${d.badge}
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-venCharcoal">${d.title}</h3>
+                        <p class="text-venCharcoal/80 leading-relaxed">${d.desc}</p>
+                        <div class="p-4 rounded-2xl bg-white border border-venCharcoal/10">
+                            <div class="text-xs font-bold uppercase text-venSteel mb-1">How VENASURE Intervenes</div>
+                            <p class="text-sm text-venCharcoal/85">${d.intervention}</p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-venCharcoal/10 shadow-sm">
+                            <div class="text-3xl font-display font-extrabold text-venSteel">${d.stat1Val}</div>
+                            <div class="text-sm font-medium text-venCharcoal mt-1">${d.stat1Label}</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-venCharcoal/10 shadow-sm">
+                            <div class="text-3xl font-display font-extrabold text-venCoral">${d.stat2Val}</div>
+                            <div class="text-sm font-medium text-venCharcoal mt-1">${d.stat2Label}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Interactive Prototype Simulator Logic
+        function updateSimulator() {
+            const patient = document.getElementById('simPatientSelect').value;
+            const irOn = document.getElementById('toggleIR').checked;
+            const heatOn = document.getElementById('toggleHeat').checked;
+            const pressure = parseInt(document.getElementById('sliderPressure').value, 10);
+            const motorOn = document.getElementById('toggleMotor').checked;
+
+            const labels = {
+                obese: 'COHORT: OBESE ADULT',
+                dehydrated: 'COHORT: DEHYDRATED CHILD',
+                anasarca: 'COHORT: ANASARCA EDEMA',
+                neonate: 'COHORT: NEONATE / INFANT'
+            };
+            document.getElementById('simCohortLabel').textContent = labels[patient];
+
+            // Base vein parameters by patient type
+            let baseWidth = patient === 'neonate' ? 3 : (patient === 'dehydrated' ? 3.5 : 5.5);
+            let baseBlur = patient === 'anasarca' ? 4.5 : (patient === 'obese' ? 3.5 : 1.5);
+
+            // Heat effect (vasodilation + LM35 temp)
+            const temp = heatOn ? '38.4°C' : (patient === 'dehydrated' ? '32.1°C' : '33.6°C');
+            document.getElementById('simTempVal').textContent = temp;
+            if (heatOn) baseWidth += 2.2;
+
+            // Pressure effect (occlusion filling)
+            const adcVal = Math.round(210 + (pressure * 7.8));
+            document.getElementById('simAdcVal').textContent = adcVal;
+            
+            const pressureReadout = document.getElementById('pressureReadout');
+            const pressureAlert = document.getElementById('pressureAlert');
+            if (pressure === 0) {
+                pressureReadout.textContent = '0 mmHg (Open)';
+                pressureReadout.className = 'text-xs font-mono font-bold text-venWarm/60';
+                pressureAlert.classList.add('hidden');
+            } else if (pressure >= 35 && pressure <= 60) {
+                pressureReadout.textContent = `${pressure} mmHg (Optimal)`;
+                pressureReadout.className = 'text-xs font-mono font-bold text-emerald-300';
+                pressureAlert.classList.add('hidden');
+                baseWidth += 2.0;
+            } else if (pressure > 70) {
+                pressureReadout.textContent = `${pressure} mmHg (High!)`;
+                pressureReadout.className = 'text-xs font-mono font-bold text-venCoral';
+                pressureAlert.classList.remove('hidden');
+                baseWidth += 0.5;
+            } else {
+                pressureReadout.textContent = `${pressure} mmHg (Partial)`;
+                pressureReadout.className = 'text-xs font-mono font-bold text-sky-300';
+                pressureAlert.classList.add('hidden');
+                baseWidth += 1.0;
+            }
+
+            // IR optics effect
+            const blurFilter = document.getElementById('veinBlurFilter');
+            const mainCore = document.getElementById('mainVeinCore');
+            const mainOuter = document.getElementById('mainVeinOuter');
+            const branchVein = document.getElementById('branchVein');
+
+            if (irOn) {
+                blurFilter.setAttribute('stdDeviation', Math.max(0.4, baseBlur - 2.5));
+                mainCore.setAttribute('opacity', '0.95');
+                mainOuter.setAttribute('opacity', '0.6');
+                branchVein.setAttribute('opacity', '0.85');
+            } else {
+                blurFilter.setAttribute('stdDeviation', baseBlur + 2);
+                mainCore.setAttribute('opacity', '0.22');
+                mainOuter.setAttribute('opacity', '0.15');
+                branchVein.setAttribute('opacity', '0.15');
+            }
+
+            mainCore.setAttribute('stroke-width', baseWidth);
+            mainOuter.setAttribute('stroke-width', baseWidth * 2.1);
+
+            // Motor haptic rings
+            document.getElementById('hapticWaves').setAttribute('opacity', motorOn ? '0.95' : '0');
+
+            // Update diagnostic metrics
+            const visScore = irOn ? (heatOn && pressure >= 35 && pressure <= 60 ? '94% (High Contrast)' : '78% (Clear)') : '28% (Blind / Low)';
+            document.getElementById('metricVisibility').textContent = visScore;
+
+            const dilationPct = (heatOn ? 18 : 0) + (pressure >= 35 && pressure <= 60 ? 16 : (pressure > 0 ? 7 : 0));
+            document.getElementById('metricDilation').textContent = dilationPct > 0 ? `+${dilationPct}% Lumen Fill` : 'Unassisted Baseline';
+
+            const painText = document.getElementById('metricPain');
+            if (motorOn) {
+                painText.textContent = 'Active (A-β Gate ON)';
+                painText.className = 'text-base font-display font-bold text-emerald-300';
+            } else {
+                painText.textContent = 'Standby';
+                painText.className = 'text-base font-display font-bold text-venWarm/60';
+            }
+        }
+
+        // DaaS Revenue Calculator
+        function updateRevenueCalc() {
+            const phc = parseInt(document.getElementById('calcPhc').value, 10);
+            const clinic = parseInt(document.getElementById('calcClinic').value, 10);
+            const hosp = parseInt(document.getElementById('calcHosp').value, 10);
+
+            document.getElementById('calcPhcCount').textContent = `${phc} units`;
+            document.getElementById('calcClinicCount').textContent = `${clinic} units`;
+            document.getElementById('calcHospCount').textContent = `${hosp} units`;
+
+            const totalDevices = phc + clinic + hosp;
+            const mrr = (phc * 299) + (clinic * 599) + (hosp * 999);
+            const arrLakhs = (mrr * 12) / 100000;
+
+            document.getElementById('calcTotalDevices').textContent = totalDevices.toLocaleString('en-IN');
+            document.getElementById('calcMrr').textContent = '₹' + mrr.toLocaleString('en-IN');
+            document.getElementById('calcArr').textContent = `₹${arrLakhs.toFixed(2)} Lakh`;
+        }
+
+        // Modal Controls
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById('pilotSuccessMsg').classList.add('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+        function handlePilotSubmit(e) {
+            e.preventDefault();
+            document.getElementById('pilotSuccessMsg').classList.remove('hidden');
+            e.target.reset();
+        }
+
+        // Initialize simulator state on load
+        updateSimulator();
+    </script>
+</body>
+</html>
